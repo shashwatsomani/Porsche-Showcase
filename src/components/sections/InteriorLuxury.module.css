@@ -1,0 +1,149 @@
+.interiorSection {
+  background: linear-gradient(to bottom, var(--color-dark-gray) 0%, var(--color-black) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rowsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5xl);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4xl);
+  width: 100%;
+}
+
+.rowReverse {
+  flex-direction: row-reverse;
+}
+
+.imageCol {
+  flex: 1.2;
+  width: 100%;
+}
+
+.contentCol {
+  flex: 1;
+  width: 100%;
+}
+
+.imageContainer {
+  position: relative;
+  height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  background-color: var(--color-dark-gray-2);
+}
+
+.detailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.imageContainer:hover .detailImage {
+  transform: scale(1.04);
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.4) 0%,
+    transparent 60%
+  );
+  z-index: 2;
+}
+
+.glassInfoCard {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  padding: var(--space-3xl);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.stepNum {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-extrabold);
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.detailTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.detailText {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  color: var(--color-light-gray);
+  line-height: var(--line-height-relaxed);
+}
+
+.decorLine {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent);
+  margin-top: var(--space-xl);
+  border-radius: var(--radius-full);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .row,
+  .rowReverse {
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .imageContainer {
+    height: 320px;
+  }
+
+  .glassInfoCard {
+    padding: var(--space-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .imageContainer {
+    height: 240px;
+  }
+  
+  .stepNum {
+    font-size: var(--font-size-4xl);
+  }
+}

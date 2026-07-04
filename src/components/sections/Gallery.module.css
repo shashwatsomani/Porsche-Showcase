@@ -1,0 +1,166 @@
+.gallerySection {
+  background: linear-gradient(to bottom, var(--color-black) 0%, var(--color-dark-gray) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.filterContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-3xl);
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: var(--space-md);
+}
+
+.filterBtn {
+  position: relative;
+  padding: 10px var(--space-xl);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-light-gray);
+  text-transform: uppercase;
+  border: none;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+  transition: color var(--transition-fast);
+}
+
+.filterBtn:hover {
+  color: var(--color-white);
+}
+
+.filterActive {
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.activeFilterBg {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  z-index: -1;
+  box-shadow: 0 2px 10px rgba(213, 0, 28, 0.5);
+}
+
+/* Pure CSS Column-Count Masonry Grid */
+.galleryGrid {
+  column-count: 3;
+  column-gap: var(--space-md);
+  width: 100%;
+}
+
+.gridItem {
+  break-inside: avoid;
+  margin-bottom: var(--space-md);
+  cursor: pointer;
+}
+
+.imageCard {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-dark-gray-2);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.imageCard:hover .image {
+  transform: scale(1.05);
+}
+
+/* Hover overlay element */
+.hoverOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transition: opacity var(--transition-base);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.imageCard:hover .hoverOverlay {
+  opacity: 1;
+}
+
+.expandIcon {
+  font-size: var(--font-size-lg);
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+  transform: translateY(15px);
+  transition: transform var(--transition-base);
+}
+
+.imageCard:hover .expandIcon {
+  transform: translateY(0);
+}
+
+.imgTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.imgCategory {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  color: var(--color-light-gray);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  margin-top: var(--space-xs);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .galleryGrid {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .galleryGrid {
+    column-count: 1;
+  }
+
+  .filterBtn {
+    padding: 8px var(--space-md);
+    font-size: var(--font-size-xs);
+  }
+}

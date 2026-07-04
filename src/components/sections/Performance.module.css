@@ -1,0 +1,233 @@
+.performanceSection {
+  background-color: var(--color-black);
+  position: relative;
+  overflow: hidden;
+}
+
+.perfContainer {
+  max-width: var(--container-wide);
+}
+
+.splitLayout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.visualCol {
+  position: relative;
+  padding-right: var(--space-xl);
+}
+
+.mediaWrapper {
+  position: relative;
+  height: 560px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  background-color: var(--color-dark-gray);
+}
+
+.perfImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: transform var(--transition-slow);
+}
+
+.visualCol:hover .perfImage {
+  transform: scale(1.03);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.1) 60%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+.floatingSpecBox {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: -20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  max-width: 320px;
+  box-shadow: var(--shadow-xl);
+  z-index: 3;
+}
+
+.floatTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: var(--space-xs);
+}
+
+.floatDesc {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  color: var(--color-light-gray);
+  line-height: var(--line-height-relaxed);
+}
+
+.specsCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerDesc {
+  font-size: var(--font-size-sm);
+  color: var(--color-light-gray);
+  line-height: var(--line-height-relaxed);
+  margin-top: var(--space-md);
+}
+
+.statsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.statContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.statInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.statLabel {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-light-gray);
+}
+
+.statValue {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.meterTrack {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.meterFill {
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 10px rgba(213, 0, 28, 0.4);
+}
+
+.engineHighlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: var(--space-xl);
+}
+
+.engineCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.engineTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.engineText {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  color: var(--color-muted);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .splitLayout {
+    grid-template-columns: 1fr;
+    gap: var(--space-3xl);
+  }
+
+  .visualCol {
+    padding-right: 0;
+    max-width: 700px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .mediaWrapper {
+    height: 450px;
+  }
+
+  .floatingSpecBox {
+    left: var(--space-md);
+    bottom: var(--space-md);
+  }
+
+  .specsCol {
+    max-width: 700px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .mediaWrapper {
+    height: 320px;
+  }
+
+  .floatingSpecBox {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    margin-top: var(--space-md);
+    max-width: 100%;
+    background-color: var(--color-dark-gray-2);
+  }
+
+  .engineHighlights {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}

@@ -1,0 +1,203 @@
+.heritageSection {
+  background: linear-gradient(to bottom, var(--color-black) 0%, var(--color-dark-gray) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-4xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timelineContainer {
+  position: relative;
+  margin-top: var(--space-4xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.timelineLine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 10%,
+    rgba(255, 255, 255, 0.08) 90%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* Item left alignment */
+.itemLeft .timelineContent {
+  grid-column: 1;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.itemLeft .timelineNode {
+  grid-column: 2;
+}
+
+.itemLeft .yearCol {
+  grid-column: 3;
+  text-align: left;
+}
+
+/* Item right alignment */
+.itemRight .yearCol {
+  grid-column: 1;
+  text-align: right;
+}
+
+.itemRight .timelineNode {
+  grid-column: 2;
+}
+
+.itemRight .timelineContent {
+  grid-column: 3;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.timelineNode {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.nodeCircle {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  border: 3px solid var(--color-black);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+.yearCol {
+  padding-inline: var(--space-xl);
+}
+
+.timelineYear {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, var(--font-size-5xl));
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-white);
+  line-height: 1;
+  user-select: none;
+}
+
+.timelineContent {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  padding: var(--space-xl) var(--space-2xl);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.yearLabel {
+  display: none; /* Desktop hides, mobile displays */
+}
+
+.itemTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  margin-bottom: 2px;
+}
+
+.itemSubtitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  margin-bottom: var(--space-sm);
+}
+
+.itemDesc {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  color: var(--color-light-gray);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .timelineLine {
+    left: 20px;
+    transform: none;
+  }
+
+  .timelineItem {
+    grid-template-columns: 40px 1fr;
+    gap: var(--space-md);
+  }
+
+  .yearCol {
+    display: none; /* Hide large floating year */
+  }
+
+  .itemLeft .timelineContent,
+  .itemRight .timelineContent {
+    grid-column: 2;
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .itemLeft .timelineNode,
+  .itemRight .timelineNode {
+    grid-column: 1;
+    justify-content: flex-start;
+  }
+
+  .nodeCircle {
+    margin-left: 10px;
+  }
+
+  .yearLabel {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-white);
+    margin-bottom: var(--space-xs);
+    background-color: rgba(213, 0, 28, 0.1);
+    border: 1px solid rgba(213, 0, 28, 0.25);
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .timelineContent {
+    padding: var(--space-md) var(--space-lg);
+  }
+}

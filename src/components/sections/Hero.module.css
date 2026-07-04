@@ -1,0 +1,199 @@
+.heroSection {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-black);
+}
+
+.heroBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%; /* Extra height to support parallax scrolling movement */
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.6) 70%,
+    var(--color-black) 100%
+  );
+  z-index: 2;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--space-lg);
+  max-width: 900px;
+}
+
+.badgeWrapper {
+  margin-bottom: var(--space-md);
+}
+
+.badge {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  background-color: rgba(213, 0, 28, 0.1);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(213, 0, 28, 0.25);
+}
+
+.mainTitle {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-extrabold);
+  font-size: clamp(2.5rem, 7vw, var(--font-size-5xl));
+  line-height: var(--line-height-tight);
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.titleWord {
+  display: inline-block;
+}
+
+.titleWordAccent {
+  display: inline-block;
+  color: var(--color-accent);
+  text-shadow: 0 0 40px rgba(213, 0, 28, 0.2);
+}
+
+.tagline {
+  font-family: var(--font-primary);
+  font-size: clamp(1rem, 2vw, var(--font-size-lg));
+  color: var(--color-light-gray);
+  max-width: 600px;
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-2xl);
+}
+
+.ctaWrapper {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-2xl);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: 
+    background-color var(--transition-fast), 
+    color var(--transition-fast), 
+    transform var(--transition-fast), 
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.ctaPrimary {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.ctaPrimary:hover {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.ctaSecondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-white);
+}
+
+.ctaSecondary:hover {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-black);
+  transform: translateY(-2px);
+}
+
+.playIcon {
+  font-size: 0.8rem;
+}
+
+/* Scroll indicator */
+.scrollDownIndicator {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-light-gray);
+  transition: color var(--transition-fast);
+}
+
+.scrollDownIndicator:hover {
+  color: var(--color-white);
+}
+
+.scrollText {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+}
+
+.arrowIcon {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .ctaButton {
+    width: 100%;
+    padding: var(--space-md) var(--space-xl);
+  }
+
+  .ctaWrapper {
+    width: 100%;
+    max-width: 320px;
+  }
+}

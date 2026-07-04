@@ -1,0 +1,146 @@
+.testimonialsSection {
+  background: linear-gradient(to bottom, var(--color-dark-gray) 0%, var(--color-black) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.swiperContainer {
+  padding-bottom: var(--space-3xl);
+}
+
+.testimonialCard {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  padding: var(--space-3xl) var(--space-2xl);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.quoteIconWrapper {
+  font-size: 2.5rem;
+  color: rgba(213, 0, 28, 0.12);
+  line-height: 1;
+}
+
+.quoteText {
+  font-family: var(--font-primary);
+  font-size: clamp(1rem, 2vw, var(--font-size-md));
+  line-height: var(--line-height-relaxed);
+  color: var(--color-white);
+  font-style: italic;
+  max-width: 680px;
+}
+
+.ratingStars {
+  display: flex;
+  gap: 4px;
+}
+
+.starIcon {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.profileMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.avatarImg {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-accent);
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.profileName {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.profileRole {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  color: var(--color-muted);
+}
+
+/* Customized bullets style via :global selector overrides */
+.customPagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-md);
+  position: relative;
+  z-index: 10;
+}
+
+.customPagination :global(.swiper-pagination-bullet) {
+  background-color: rgba(255, 255, 255, 0.2);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: 
+    background-color var(--transition-fast), 
+    width var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.customPagination :global(.swiper-pagination-bullet-active) {
+  background-color: var(--color-accent);
+  width: 24px;
+  box-shadow: 0 0 10px var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .testimonialCard {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .quoteIconWrapper {
+    font-size: 2rem;
+  }
+
+  .profileMeta {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-sm);
+  }
+
+  .profileInfo {
+    text-align: center;
+  }
+}
